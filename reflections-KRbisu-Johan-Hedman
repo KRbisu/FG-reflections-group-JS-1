@@ -1,0 +1,84 @@
+Name: Johan Hedman  Team: Rebecca, Soma, Jonatan GitHub-UserName: KRbisu
+
+Git & Workflow
+---------------------------------------------
+
+1. concepts:
+we were very clear that we want clean and semantic branch naming such as
+"fix/thing-you-fixed". we usually had decent commit sizes with exceptions
+for boilerplate HTML and CSS. regarding the process of how the change moves
+it was in my case, branching out from main, pulling and merging when main got
+a new commit. after testing that the feature somewhat works i tried to
+publish
+
+the branch ASAP by staging, commiting with a semanting message and pushing.
+i later then iterated on that feature to make sure it was working well and
+was clean to send a PR, avoiding sending a PR with experimental code.
+
+using an example it would be the toggle i created, i first created an
+experimental version that worked, but i later iterated on to make global.
+
+a branch is basically your own copy of main, i usually think of a box with
+an apple inside. when you branch out your own box with the apple inside.
+you then add an orange and push it to your branch. you then send a PR to ask
+the rest of the team if they want the orange with the apple and for the team
+to check if the orange has gone bad before taking the orange and putting it
+in the main box.
+
+we did not use tags. unless you count: feat/ fix/ cleanup/. 
+
+2. workflow:
+i branched out from main, made experiemntal pushes to the branch and then
+sent a PR, only when the code was clean enough to be in main.
+heres the PR: https://github.com/KRbisu/group-assign-JS/pull/45
+
+the team doesnt push to main to protect the code base not breaking the acutal "product" itself, since we are supposed to simulate a real work environment, ensuring full discretion over what code gets pushed to "prod".
+
+3. merge conflict
+heres the exact commit: https://github.com/KRbisu/group-assign-JS/pull/52/changes/0788301f3e62703d711133c80a9836f9a33ca066
+
+i dont remember clearly the merge conflict itself, as in what caused it
+but i do clearly remember that it was just another addition that offset the
+lines of the code i was writing, i accepted the incoming changes and tried
+and moved my code to a line where it made sense based on the sequence of
+functions being declared and called. for testing i simply just opened
+index again and checked all functions as well as the dev console.
+
+4. CI/CD
+CI/CD means Continuous Integration and Continuous Delivery. we did not
+automate any step but had continious code review to check that nothing
+would aggressively interfere with the current code base in main.
+
+JavaScript
+---------------------------------------------
+
+5. datatypes
+i used arrays, objects, strings, numbers.
+
+i used an empty array for the randomGame generator, that grabbed what
+indexes to push into it based on what page as well to sort the games
+per genre. this was built upon a global helper function rebecca made:
+getCurrentGames.
+
+6. conditionals
+
+heres a function with conditionals.
+
+const getRandomGames = (amount = 3) => {
+  const randomGames = [];
+  currentGames = getCurrentGames();Expand commentComment on line R117Resolved
+  if (amount > currentGames.length) amount = currentGames.length;
+
+  while (randomGames.length < amount) {
+    const index = Math.floor(Math.random() * currentGames.length);
+    if (!randomGames.includes(currentGames[index])) {
+      randomGames.push(currentGames[index]);
+    }
+  }
+
+  return randomGames;
+};
+
+the if secures net for the while loop so it does not run infinitely.
+i chose it to prevent breaking and infinitely looping of the while loop when
+its looking for games.
