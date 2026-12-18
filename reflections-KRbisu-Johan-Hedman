@@ -7,11 +7,10 @@ Git & Workflow
 we were very clear that we want clean and semantic branch naming such as
 "fix/thing-you-fixed". we usually had decent commit sizes with exceptions
 for boilerplate HTML and CSS. regarding the process of how the change moves
-it was in my case, branching out from main, pulling and merging when main got
-a new commit. after testing that the feature somewhat works i tried to
-publish
+my process looked like this, branching out from main, pulling and merging
+when main got a new commit. 
 
-the branch ASAP by staging, commiting with a semanting message and pushing.
+after testing that the feature somewhat works i tried to publish the branch ASAP by staging, commiting with a semanting message and pushing.
 i later then iterated on that feature to make sure it was working well and
 was clean to send a PR, avoiding sending a PR with experimental code.
 
@@ -25,7 +24,12 @@ the rest of the team if they want the orange with the apple and for the team
 to check if the orange has gone bad before taking the orange and putting it
 in the main box.
 
-we did not use tags. unless you count: feat/ fix/ cleanup/. 
+we did use a tag: https://github.com/KRbisu/group-assign-JS/releases/tag/1.0
+
+tags are most commonly used for release versions such as here: 1.0.
+there are also different types of tags with lightweight tags and annotated
+ones, the difference being annotated ones being stored as objects,
+containing data from the user creating it.
 
 2. workflow:
 i branched out from main, made experiemntal pushes to the branch and then
